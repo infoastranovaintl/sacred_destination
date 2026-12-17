@@ -6,7 +6,7 @@ export function LogoMark({ className }: { className?: string }) {
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 500 500"
-      className={cn("size-12 shrink-0", className)}
+      className={cn("size-10 shrink-0 sm:size-12", className)}
       aria-hidden="true"
     >
       <defs>
@@ -109,7 +109,9 @@ export function LogoMark({ className }: { className?: string }) {
 
 export function Logo({
   href = "/",
+  inverted = false,
   className,
+  showTagline = false,
   onClick,
 }: {
   href?: string;
@@ -124,11 +126,21 @@ export function Logo({
       onClick={onClick}
       aria-label="Sacred Destination — home"
       className={cn(
-        "inline-flex shrink-0 items-center rounded-pill outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "inline-flex shrink-0 items-center gap-2.5 rounded-field outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         className,
       )}
     >
       <LogoMark />
+      <span className="flex flex-col leading-none">
+        <span className={cn("text-[1.05rem] font-bold tracking-tight", inverted ? "text-on-image" : "text-foreground")}>
+          Sacred<span className={cn("font-medium", inverted ? "text-on-image/80" : "text-foreground-muted")}> Destination</span>
+        </span>
+        {showTagline ? (
+          <span className={cn("mt-1 text-[0.62rem] font-medium uppercase tracking-[0.18em]", inverted ? "text-on-image-muted" : "text-foreground-subtle")}>
+            Travel atelier
+          </span>
+        ) : null}
+      </span>
     </Link>
   );
 }
