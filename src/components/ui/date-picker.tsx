@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -85,6 +85,41 @@ export function DatePicker({
   const [viewYear, setViewYear] = useState(initial.year);
   const [viewMonth, setViewMonth] = useState(initial.month);
   const rootRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState({ left: 0, shiftY: 0 });
+
+  useLayoutEffect(() => {
+    if (!open) return;
+    const margin = 8;
+    const gap = 8;
+    const update = () => {
+      const root = rootRef.current;
+      const menu = menuRef.current;
+      if (!root || !menu) return;
+      const rootRect = root.getBoundingClientRect();
+      const menuW = menu.offsetWidth;
+      const menuH = menu.offsetHeight;
+      let left = 0;
+      if (rootRect.left + menuW > window.innerWidth - margin) left = window.innerWidth - margin - menuW - rootRect.left;
+      if (rootRect.left + left < margin) left = margin - rootRect.left;
+      let shiftY = 0;
+      if (placement === "top") {
+        const menuTop = rootRect.top - gap - menuH;
+        if (menuTop < margin) shiftY = margin - menuTop;
+      } else {
+        const menuBottom = rootRect.bottom + gap + menuH;
+        if (menuBottom > window.innerHeight - margin) shiftY = window.innerHeight - margin - menuBottom;
+      }
+      setPos({ left, shiftY });
+    };
+    update();
+    window.addEventListener("resize", update);
+    window.addEventListener("scroll", update, true);
+    return () => {
+      window.removeEventListener("resize", update);
+      window.removeEventListener("scroll", update, true);
+    };
+  }, [open, placement]);
 
   useEffect(() => {
     if (!open) return;
@@ -157,11 +192,15 @@ export function DatePicker({
       </button>
 
       {open ? (
-        <div className={cn(
-          "absolute left-0 z-50 w-[min(20rem,calc(100vw-2rem))] rounded-card border border-border bg-surface p-3 shadow-dropdown",
-          placement === "top" ? "bottom-[calc(100%+0.5rem)]" : "top-[calc(100%+0.5rem)]",
-          menuClassName,
-        )}>
+        <div
+          ref={menuRef}
+          style={{ left: pos.left, transform: pos.shiftY ? `translateY(${pos.shiftY}px)` : undefined }}
+          className={cn(
+            "absolute left-0 z-50 w-[min(20rem,calc(100vw-1rem))] rounded-card border border-border bg-surface p-3 shadow-dropdown",
+            placement === "top" ? "bottom-[calc(100%+0.5rem)]" : "top-[calc(100%+0.5rem)]",
+            menuClassName,
+          )}
+        >
           <div className="flex items-center justify-between gap-2">
             <button
               type="button"

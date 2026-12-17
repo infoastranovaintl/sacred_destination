@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -46,8 +46,43 @@ export function SelectField({
   const current = isControlled ? (value ?? "") : internal;
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState({ left: 0, shiftY: 0 });
 
   const selected = useMemo(() => options.find((option) => option.value === current) ?? null, [options, current]);
+
+  useLayoutEffect(() => {
+    if (!open) return;
+    const margin = 8;
+    const gap = 8;
+    const update = () => {
+      const root = rootRef.current;
+      const menu = menuRef.current;
+      if (!root || !menu) return;
+      const rootRect = root.getBoundingClientRect();
+      const menuW = menu.offsetWidth;
+      const menuH = menu.offsetHeight;
+      let left = 0;
+      if (rootRect.left + menuW > window.innerWidth - margin) left = window.innerWidth - margin - menuW - rootRect.left;
+      if (rootRect.left + left < margin) left = margin - rootRect.left;
+      let shiftY = 0;
+      if (placement === "top") {
+        const menuTop = rootRect.top - gap - menuH;
+        if (menuTop < margin) shiftY = margin - menuTop;
+      } else {
+        const menuBottom = rootRect.bottom + gap + menuH;
+        if (menuBottom > window.innerHeight - margin) shiftY = window.innerHeight - margin - menuBottom;
+      }
+      setPos({ left, shiftY });
+    };
+    update();
+    window.addEventListener("resize", update);
+    window.addEventListener("scroll", update, true);
+    return () => {
+      window.removeEventListener("resize", update);
+      window.removeEventListener("scroll", update, true);
+    };
+  }, [open, placement]);
 
   useEffect(() => {
     if (!open) return;
@@ -97,10 +132,12 @@ export function SelectField({
 
       {open ? (
         <div
+          ref={menuRef}
           data-lenis-prevent
           onWheel={(e) => e.stopPropagation()}
+          style={{ left: pos.left, transform: pos.shiftY ? `translateY(${pos.shiftY}px)` : undefined }}
           className={cn(
-            "absolute left-0 z-50 max-h-56 w-full overflow-y-auto overscroll-contain rounded-card border border-border bg-surface p-1.5 shadow-dropdown [scrollbar-width:thin]",
+            "absolute left-0 z-50 max-h-56 w-full max-w-[calc(100vw-1rem)] overflow-y-auto overscroll-contain rounded-card border border-border bg-surface p-1.5 shadow-dropdown [scrollbar-width:thin]",
             placement === "top" ? "bottom-[calc(100%+0.5rem)]" : "top-[calc(100%+0.5rem)]",
             menuClassName,
           )}
