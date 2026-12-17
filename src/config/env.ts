@@ -6,7 +6,7 @@ const envSchema = z.object({
   DATABASE_URL: z.string().min(1).optional(),
   PGLITE_DATA_DIR: z.string().optional(),
   BLOB_READ_WRITE_TOKEN: z.string().min(1).optional(),
-  RESEND_API_KEY: z.string().min(1).optional(),
+  RESEND_API_KEY: z.string().optional().default(""),
   EMAIL_FROM: z.string().min(1).optional(),
   SUPER_ADMIN_EMAIL: z.string().email().optional(),
   SUPER_ADMIN_PASSWORD: z.string().min(12).optional(),
@@ -49,5 +49,5 @@ export function isBlobConfigured(): boolean {
 }
 
 export function isEmailConfigured(): boolean {
-  return Boolean(getEnv().RESEND_API_KEY);
+  return Boolean(getEnv().RESEND_API_KEY) && getEnv().RESEND_API_KEY.length > 0;
 }
