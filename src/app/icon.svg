@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sacred Destination">
+  <rect width="64" height="64" rx="18" fill="#102A35"/>
+  <circle cx="43" cy="20" r="7" fill="#F08A95"/>
+  <path d="M8 48 24 24l9 13 6-8 17 19H8Z" fill="#F5F9FA"/>
+  <path d="m24 24 9 13 6-8 4 4.5-10 13.5-9-13-6 8-5-6.5L24 24Z" fill="#C9435A" opacity=".35"/>
+</svg>

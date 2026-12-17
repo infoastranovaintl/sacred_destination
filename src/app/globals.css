@@ -1,0 +1,231 @@
+@import "tailwindcss";
+@import "./theme.generated.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  * {
+    border-color: var(--sd-color-border);
+  }
+
+  /* Hide scroll indicators across browsers while preserving scroll behavior. */
+  html,
+  body,
+  * {
+    -ms-overflow-style: none; /* IE/legacy Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera, Edge */
+    width: 0;
+    height: 0;
+    background: transparent;
+  }
+
+  html {
+    min-height: 100%;
+    /* Smooth scrolling is handled by Lenis; a native smooth rule fights it. */
+    scroll-behavior: auto;
+    scroll-padding-top: calc(var(--sd-header-height) + 1rem);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100%;
+    background-color: var(--sd-color-background);
+    color: var(--sd-color-foreground);
+    font-family: var(--font-poppins), "Poppins", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--sd-color-primary-soft);
+    color: var(--sd-color-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--sd-color-focus);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .page-shell {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .page-shell {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .page-shell {
+      padding-inline: 2rem;
+    }
+  }
+
+  .section-pad {
+    padding-block: 3.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .section-pad {
+      padding-block: 5.5rem;
+    }
+  }
+
+
+  /* eyebrow removed */
+
+
+  .prose-editorial {
+    color: var(--sd-color-foreground);
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .prose-editorial > * + * {
+    margin-top: 1.1rem;
+  }
+
+  .prose-editorial h2 {
+    margin-top: 2rem;
+    font-size: 1.5rem;
+    line-height: 1.35;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .prose-editorial h3 {
+    margin-top: 1.6rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  .prose-editorial p,
+  .prose-editorial li {
+    color: var(--sd-color-foreground-muted);
+  }
+
+  .prose-editorial strong {
+    color: var(--sd-color-foreground);
+    font-weight: 600;
+  }
+
+  .prose-editorial ul,
+  .prose-editorial ol {
+    padding-left: 1.25rem;
+  }
+
+  .prose-editorial ul {
+    list-style: disc;
+  }
+
+  .prose-editorial ol {
+    list-style: decimal;
+  }
+
+  .prose-editorial li + li {
+    margin-top: 0.45rem;
+  }
+
+  .prose-editorial blockquote {
+    border-left: 3px solid var(--sd-color-primary);
+    padding: 0.25rem 0 0.25rem 1.25rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--sd-color-foreground);
+  }
+
+  .prose-editorial a {
+    color: var(--sd-color-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #102a35 !important;
+  }
+}
+
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.985);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes soft-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.96);
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
