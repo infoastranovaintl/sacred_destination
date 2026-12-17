@@ -39,8 +39,18 @@ export function SiteHeader({
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMenuPath(null);
     };
+    const onResize = () => {
+      if (window.innerWidth >= 1024) setMenuPath(null);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
+    };
   }, [open]);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
@@ -111,20 +121,39 @@ export function SiteHeader({
       </div>
 
       {open ? (
-        <>
+        <div className="fixed inset-0 z-50 lg:hidden">
           <button
             type="button"
             aria-label="Close menu"
             tabIndex={-1}
             onClick={() => setOpen(false)}
-            className="fixed inset-0 top-20 z-30 bg-overlay lg:hidden"
+            className="absolute inset-0 animate-[overlay-in_200ms_ease-out] bg-overlay"
           />
-          <div id="mobile-menu" className="absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-5rem)] overflow-y-auto border-b border-border bg-surface px-5 pb-6 pt-4 shadow-floating lg:hidden">
-            <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+          <div
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            data-lenis-prevent
+            className="absolute right-0 top-0 flex h-dvh w-[min(20rem,85vw)] animate-[drawer-in_260ms_cubic-bezier(0.22,1,0.36,1)] flex-col overflow-y-auto overscroll-contain border-l border-border bg-surface px-5 pb-6 pt-5 shadow-floating"
+          >
+            <div className="flex items-center justify-between gap-4 pb-4">
+              <Logo onClick={() => setOpen(false)} />
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close menu"
+                className="inline-flex size-10 shrink-0 items-center justify-center rounded-pill border border-border bg-surface text-foreground transition-colors hover:bg-surface-muted"
+              >
+                <X className="size-5" aria-hidden="true" />
+              </button>
+            </div>
+            <nav aria-label="Mobile navigation" className="flex flex-col gap-1 border-t border-border pt-4">
               {NAV_LINKS.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
+                  onClick={() => setOpen(false)}
                   aria-current={isActive(link.href) ? "page" : undefined}
                   className={cn(
                     "rounded-field px-4 py-3 text-base font-medium transition-colors",
@@ -138,7 +167,7 @@ export function SiteHeader({
             <div className="mt-4 grid gap-2 border-t border-border pt-4">
               {user ? (
                 <>
-                  <ButtonLink href={accountHref} size="lg" className="w-full">
+                  <ButtonLink href={accountHref} size="lg" className="w-full" onClick={() => setOpen(false)}>
                     <LayoutDashboard className="size-4" aria-hidden="true" />
                     {user.primaryRole === "customer" ? "My account" : "Dashboard"}
                   </ButtonLink>
@@ -150,13 +179,13 @@ export function SiteHeader({
                   </form>
                 </>
               ) : (
-                <ButtonLink href="/plan" size="lg" className="w-full">
+                <ButtonLink href="/plan" size="lg" className="w-full" onClick={() => setOpen(false)}>
                   Get started
                 </ButtonLink>
               )}
             </div>
           </div>
-        </>
+        </div>
       ) : null}
     </header>
   );

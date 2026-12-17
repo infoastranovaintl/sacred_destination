@@ -16,14 +16,16 @@ export function Logo({
   inverted = false,
   className,
   showTagline = false,
+  onClick,
 }: {
   href?: string;
   inverted?: boolean;
   className?: string;
   showTagline?: boolean;
+  onClick?: () => void;
 }) {
   return (
-    <Link href={href} className={cn("inline-flex items-center gap-2.5 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-field", className)}>
+    <Link href={href} onClick={onClick} className={cn("inline-flex items-center gap-2.5 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-field", className)}>
       <LogoMark className={cn(inverted && "[&>rect]:fill-on-image [&>path]:fill-surface-inverse")} />
       <span className="flex flex-col leading-none">
         <span className={cn("text-[1.05rem] font-bold tracking-tight", inverted ? "text-on-image" : "text-foreground")}>
