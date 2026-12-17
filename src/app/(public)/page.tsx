@@ -141,7 +141,7 @@ export default async function HomePage({
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-cover object-[70%_center] sm:object-center"
           />
           <div className="absolute inset-0 bg-scrim" aria-hidden="true" />
           <div className="absolute inset-x-0 bottom-0 h-[5%] bg-gradient-to-t from-background to-transparent" aria-hidden="true" />
