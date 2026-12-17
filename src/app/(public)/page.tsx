@@ -149,19 +149,17 @@ export default async function HomePage({
           <div className="absolute inset-0 bg-scrim" aria-hidden="true" />
           <div className="absolute inset-x-0 bottom-0 h-[5%] bg-gradient-to-t from-background to-transparent" aria-hidden="true" />
           <div className="page-shell relative z-10 flex w-full flex-1 flex-col pb-5 pt-24 sm:pb-8 sm:pt-28 lg:pb-10">
-            <Reveal className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
-              <div className="max-w-3xl text-left">
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-on-image-muted">
-                  Sacred Destination
-                </p>
-                <h1 className="mt-4 text-balance text-4xl font-extrabold leading-[1.04] tracking-tight text-on-image sm:text-5xl lg:text-6xl xl:text-7xl">
-                  {hero.title}
-                </h1>
-                <p className="mt-5 max-w-2xl text-pretty text-sm leading-relaxed text-on-image-muted sm:text-lg">
-                  {hero.subtitle}
-                </p>
-              </div>
-              <div className="flex shrink-0 flex-wrap items-center gap-3 lg:justify-end lg:pb-1">
+            <Reveal className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-on-image-muted">
+                Sacred Destination
+              </p>
+              <h1 className="mt-4 text-balance text-4xl font-extrabold leading-[1.04] tracking-tight text-on-image sm:text-5xl lg:text-7xl">
+                {hero.title}
+              </h1>
+              <p className="mx-auto mt-5 max-w-2xl text-pretty text-sm leading-relaxed text-on-image-muted sm:text-lg">
+                {hero.subtitle}
+              </p>
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-8">
                 <ButtonLink href={hero.ctaUrl} size="lg">
                   {hero.ctaLabel}
                   <ArrowRight className="size-4" aria-hidden="true" />
