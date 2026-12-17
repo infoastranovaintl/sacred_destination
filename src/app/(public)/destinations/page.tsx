@@ -1,10 +1,8 @@
-import { Search, SlidersHorizontal } from "lucide-react";
-import { Button, ButtonLink } from "@/components/ui/button";
-import { Input, Label } from "@/components/ui/input";
-import { SelectField } from "@/components/ui/select-field";
+import { ButtonLink } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Pagination } from "@/components/ui/pagination";
 import { DestinationCard } from "@/components/public/destination-card";
+import { DestinationFilters } from "@/components/public/destination-filters";
 import { TRAVEL_CATEGORIES } from "@/lib/constants";
 import { buildMetadata } from "@/lib/seo";
 import { getDestinationFilterOptions, searchPublishedDestinations } from "@/server/repositories/content-repository";
@@ -57,52 +55,7 @@ export default async function DestinationsPage({
 
           <div className="sticky top-20 z-30 mt-10 bg-background/95 py-3 backdrop-blur-sm">
             <Reveal delay={0.06}>
-            <form action="/destinations" method="get" className="rounded-card border border-border bg-surface p-4 sm:p-5">
-              <div className="grid gap-4 md:grid-cols-[1.6fr_1fr_1fr_auto] md:items-end">
-                <div className="space-y-1.5">
-                  <Label htmlFor="dest-search" className="flex items-center gap-1.5 text-xs text-foreground-muted">
-                    <Search className="size-3.5" aria-hidden="true" /> Search destinations
-                  </Label>
-                  <Input id="dest-search" name="q" defaultValue={q ?? ""} placeholder="Country, region or place" className="h-12 bg-background" />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="dest-country" className="flex items-center gap-1.5 text-xs text-foreground-muted">
-                    <SlidersHorizontal className="size-3.5" aria-hidden="true" /> Country
-                  </Label>
-                  <SelectField
-                    id="dest-country"
-                    name="country"
-                    defaultValue={country ?? ""}
-                    ariaLabel="Country"
-                    placeholder="All countries"
-                    placement="bottom"
-                    buttonClassName="h-12 bg-transparent"
-                    options={[{ value: "", label: "All countries" }, ...filterOptions.countries.map((item) => ({ value: item, label: item }))]}
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="dest-category" className="text-xs text-foreground-muted">Travel style</Label>
-                  <SelectField
-                    id="dest-category"
-                    name="category"
-                    defaultValue={category ?? ""}
-                    ariaLabel="Travel style"
-                    placeholder="All styles"
-                    placement="bottom"
-                    buttonClassName="h-12 bg-transparent"
-                    options={[{ value: "", label: "All styles" }, ...TRAVEL_CATEGORIES.map((item) => ({ value: item, label: item }))]}
-                  />
-                </div>
-                <div className="flex gap-2">
-                  <Button type="submit" size="lg" className="h-12 flex-1 md:flex-none">
-                    <Search className="size-4" aria-hidden="true" /> Search
-                  </Button>
-                  {hasFilters ? (
-                    <ButtonLink href="/destinations" variant="outline" size="lg" className="h-12">Clear</ButtonLink>
-                  ) : null}
-                </div>
-              </div>
-            </form>
+              <DestinationFilters q={q} country={country} category={category} countries={filterOptions.countries} />
             </Reveal>
           </div>
 
