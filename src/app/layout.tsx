@@ -36,7 +36,11 @@ export const metadata: Metadata = {
     description: "Thoughtful journeys, planned with care.",
     images: ["/images/seed/hero.jpg"],
   },
-  icons: { icon: "/icon.svg" },
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    shortcut: "/favicon.ico",
+    apple: "/apple-icon.png",
+  },
 };
 
 export const viewport: Viewport = {

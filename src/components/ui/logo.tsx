@@ -6,7 +6,7 @@ export function LogoMark({ className }: { className?: string }) {
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 500 500"
-      className={cn("size-10 shrink-0 sm:size-12", className)}
+      className={cn("size-8 shrink-0 sm:size-[2.4rem]", className)}
       aria-hidden="true"
     >
       <defs>
